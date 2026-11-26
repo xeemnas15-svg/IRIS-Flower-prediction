@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iris AI | Flower Prediction</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f6fc;
+            color: #28213b;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: white;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #7041a6;
+        }
+
+        .logo span {
+            color: #b18ad5;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #51465e;
+            margin-left: 30px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #8b55bd;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 460px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 65px 8%;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(35, 18, 56, 0.88),
+                    rgba(65, 36, 91, 0.35)
+                ),
+                url("https://images.pexels.com/photos/8023729/pexels-photo-8023729.jpeg")
+                center/cover;
+
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #dfc2ff;
+        }
+
+        .hero p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: #eee5f5;
+            margin-bottom: 25px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: #b68be0;
+            color: white;
+            padding: 13px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .hero-btn:hover {
+            background: #9661c4;
+        }
+
+        /* MAIN SECTION */
+
+        .main-section {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 30px;
+            font-weight: 700;
+            color: #49305f;
+        }
+
+        .section-description {
+            color: #8b8195;
+            font-size: 14px;
+            margin-top: 10px;
+            margin-bottom: 40px;
+        }
+
+        /* PREDICTION CARD */
+
+        .prediction-card {
+            background: white;
+            max-width: 850px;
+            margin: auto;
+            padding: 45px;
+            border-radius: 22px;
+            box-shadow: 0 10px 40px rgba(75, 43, 100, 0.08);
+            text-align: left;
+        }
+
+        .prediction-card h3 {
+            color: #634184;
+            margin-bottom: 10px;
+            font-size: 21px;
+        }
+
+        .prediction-card .subtitle {
+            color: #9990a3;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        /* INPUT GRID */
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #51415f;
+            margin-bottom: 10px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #e5dcec;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+            background: #fcfaff;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #9867c4;
+            box-shadow: 0 0 0 3px rgba(152, 103, 196, 0.12);
+        }
+
+        /* BUTTON */
+
+        .predict-btn {
+            width: 100%;
+            margin-top: 35px;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #8050ad, #b58bd9);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(128, 80, 173, 0.25);
+        }
+
+        /* RESULT */
+
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f4edfa;
+            border-left: 4px solid #9867c4;
+            border-radius: 10px;
+            color: #634184;
+            text-align: center;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 50px 8% 80px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(75, 43, 100, 0.05);
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #68438b;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #91879b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #30213f;
+            color: #d8c9e5;
+            text-align: center;
+            padding: 30px;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 768px) {
+
+            nav {
+                padding: 20px 5%;
+            }
+
+            nav a {
+                margin-left: 12px;
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 60px 7%;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .prediction-card {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">
+            Iris<span>AI.</span>
+        </div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/About">About</a>
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Discover the Beauty of
+                <span>Iris Flowers</span>
+            </h1>
+
+            <p>
+                Explore the power of Artificial Intelligence.
+                Enter flower measurements and let our machine
+                learning model identify the Iris species for you.
+            </p>
+
+            <a href="#prediction" class="hero-btn">
+                Start Prediction →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- PREDICTION SECTION -->
+
+    <section class="main-section" id="prediction">
+
+        <h2 class="section-title">
+            Iris Flower Predictor
+        </h2>
+
+        <p class="section-description">
+            Enter the flower measurements below to discover its species.
+        </p>
+
+
+        <div class="prediction-card">
+
+            <h3>Flower Measurements</h3>
+
+            <p class="subtitle">
+                Provide accurate measurements in centimetres (cm).
+            </p>
+
+
+            <form action="/predict" method="post">
+
+                <div class="input-grid">
+
+                    <div class="input-group">
+
+                        <label for="sepal_length">
+                            Sepal Length (cm)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="sepal_length"
+                            name="sepal_length"
+                            step="any"
+                            min="0"
+                            placeholder="e.g. 5.1"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="sepal_width">
+                            Sepal Width (cm)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="sepal_width"
+                            name="sepal_width"
+                            step="any"
+                            min="0"
+                            placeholder="e.g. 3.5"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="petal_length">
+                            Petal Length (cm)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="petal_length"
+                            name="petal_length"
+                            step="any"
+                            min="0"
+                            placeholder="e.g. 1.4"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="petal_width">
+                            Petal Width (cm)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="petal_width"
+                            name="petal_width"
+                            step="any"
+                            min="0"
+                            placeholder="e.g. 0.2"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="predict-btn">
+                    ✨ Predict Iris Species
+                </button>
+
+            </form>
+
+
+            {% if prediction %}
+
+            <div class="result-box">
+
+                <h3>Prediction Result</h3>
+
+                <p>{{ prediction }}</p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+
+    <section class="features">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🌸</div>
+
+            <h3>Three Iris Species</h3>
+
+            <p>
+                Identify Setosa, Versicolor and Virginica
+                using flower measurements.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🤖</div>
+
+            <h3>Machine Learning</h3>
+
+            <p>
+                Uses a trained machine learning model
+                to classify Iris flower species.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">📊</div>
+
+            <h3>Data Driven</h3>
+
+            <p>
+                Provides predictions based on four
+                important flower measurements.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 IrisAI | Flower Classification Project
+        </p>
+
+        <p>
+            Powered by Machine Learning
+        </p>
+
+    </footer>
+
+</body>
+</html>
